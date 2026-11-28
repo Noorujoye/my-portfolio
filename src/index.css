@@ -1,0 +1,186 @@
+:root {
+  --accent-color: #0078ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.header .logo h1 {
+  font-size: clamp(1.2rem, 4vw, 1.875rem);
+  overflow-wrap: anywhere;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero:before {
+  background: color-mix(in srgb, var(--background-color), transparent 45%);
+}
+
+.hero .hero-tagline {
+  max-width: 700px;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.hero-actions .btn {
+  border-radius: 50px;
+  padding: 0.7rem 1.4rem;
+}
+
+.hero-socials a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.25rem;
+  transition: color 0.2s ease;
+}
+
+.hero-socials a:hover,
+.hero-socials a:focus-visible {
+  color: var(--accent-color);
+}
+
+.profile-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.certificate-item {
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 82%);
+  border-left: 3px solid var(--accent-color);
+  background: var(--surface-color);
+}
+
+.certificate-item a {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.certificate-action {
+  flex: 0 0 auto;
+  font-size: 0.875rem;
+}
+
+.portfolio-item:focus-within .portfolio-info {
+  opacity: 1;
+  bottom: 20px;
+}
+
+.project-card {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 50%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.project-card-icon {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+
+.project-card-links a {
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  font-size: 1.15rem;
+  transition: color 0.2s ease;
+}
+
+.project-card-links a:hover {
+  color: var(--accent-color);
+}
+
+.project-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.project-card-role {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  margin-bottom: 0.65rem;
+}
+
+.project-card-desc {
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin-bottom: 0;
+}
+
+.project-tech-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.22rem 0.6rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  color: var(--accent-color);
+}
+
+.contact .info-item {
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.contact .info-item p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .hero .hero-tagline {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

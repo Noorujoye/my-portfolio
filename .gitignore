@@ -1,4 +1,61 @@
-frontend/node_modules/ 
-Backend/target/ 
-.idea/ 
-.vscode/ 
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Vite / frontend build output
+dist/
+dist-ssr/
+build/
+**/dist/
+*.local
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs and debug output
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Java / Maven backend output
+target/
+**/target/
+.mvn/wrapper/maven-wrapper.jar
+**/.mvn/wrapper/maven-wrapper.jar
+.apt_generated/
+.apt_generated_tests/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.classpath
+*.project
+*.settings/
+*.factorypath
+.springBeans
+.sts4-cache
+
+# Local deployment tool state
+.vercel/
+.netlify/
+.firebase/
+.serverless/
+.terraform/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local/template-only content
+example/
