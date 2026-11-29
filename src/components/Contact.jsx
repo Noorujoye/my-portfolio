@@ -69,20 +69,18 @@ export default function Contact() {
     setStatus({ type: "", text: "" });
 
     try {
+      const formData = new FormData();
+      formData.append("access_key", WEB3FORMS_KEY);
+      formData.append("from_name", `${profile.name || "Portfolio"} Contact Form`);
+      formData.append("name", form.name);
+      formData.append("email", form.email);
+      formData.append("replyto", form.email);
+      formData.append("subject", form.subject || `Portfolio enquiry from ${form.name}`);
+      formData.append("message", form.message);
+
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          from_name: `${profile.name || "Portfolio"} Contact Form`,
-          name: form.name,
-          email: form.email,
-          subject: form.subject || `Portfolio enquiry from ${form.name}`,
-          message: form.message,
-        }),
+        body: formData,
       });
 
       const data = await response.json();
@@ -100,10 +98,12 @@ export default function Contact() {
             "Failed to send message. Please try emailing directly.",
         });
       }
-    } catch {
+    } catch (err) {
       setStatus({
         type: "error",
-        text: "Network error. Please try again or email directly.",
+        text: err?.message
+          ? `Network error: ${err.message}`
+          : "Network error. Please try again or email directly.",
       });
     } finally {
       setSubmitting(false);
