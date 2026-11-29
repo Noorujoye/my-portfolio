@@ -7,7 +7,7 @@ export default function Skills() {
   if (!categories.length) return null
 
   return (
-    <section id="services" className="services section">
+    <section id="skills" className="services section">
       <div className="container section-title" data-aos="fade-up">
         <h2>Skills</h2>
         <p>A selection of tools and technologies I work with.</p>

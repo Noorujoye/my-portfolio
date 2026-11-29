@@ -7,9 +7,9 @@ export default function Projects() {
   if (!items.length) return null
 
   return (
-    <section id="portfolio" className="portfolio section">
+    <section id="projects" className="portfolio section">
       <div className="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
+        <h2>Projects</h2>
         <p>A few projects I have worked on.</p>
       </div>
 
@@ -62,6 +62,20 @@ export default function Projects() {
                         {tech}
                       </span>
                     ))}
+                  </div>
+                )}
+
+                {project.live && (
+                  <div className="mt-3 pt-2">
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-live-link"
+                    >
+                      <span>{project.live.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+                      <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                    </a>
                   </div>
                 )}
               </div>

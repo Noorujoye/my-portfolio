@@ -9,10 +9,10 @@ const columnClass = educationItems.length && workItems.length ? 'col-lg-6' : 'co
 
 export default function Experience() {
   return (
-    <section id="resume" className="resume section">
+    <section id="experience" className="resume section">
       <div className="container section-title" data-aos="fade-up">
-        <h2>Resume</h2>
-        <p>A snapshot of my education and professional experience.</p>
+        <h2>Experience</h2>
+        <p>A snapshot of my education, internships, and certifications.</p>
       </div>
 
       <div className="container">

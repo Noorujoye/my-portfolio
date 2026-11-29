@@ -39,7 +39,11 @@ export default function About() {
                   {profileFacts.map(({ label, value }) => (
                     <p key={label}>
                       <strong>{label}: </strong>
-                      <span>{value}</span>
+                      {label === "Email" ? (
+                        <a href={`mailto:${value}`}>{value}</a>
+                      ) : (
+                        <span>{value}</span>
+                      )}
                     </p>
                   ))}
                 </div>

@@ -1,16 +1,45 @@
+import { useState } from 'react'
 import { profile, socials } from '../data/portfolio'
+
+const formatHandle = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
 const contactLinks = [
   { label: 'Email', value: socials.email, href: socials.email ? `mailto:${socials.email}` : '', icon: 'bi-envelope' },
-  { label: 'GitHub', value: socials.github, href: socials.github, icon: 'bi-github' },
-  { label: 'LinkedIn', value: socials.linkedin, href: socials.linkedin, icon: 'bi-linkedin' },
-  { label: 'X', value: socials.twitter, href: socials.twitter, icon: 'bi-twitter-x' },
+  { label: 'GitHub', value: socials.github ? formatHandle(socials.github) : '', href: socials.github, icon: 'bi-github' },
+  { label: 'LinkedIn', value: socials.linkedin ? formatHandle(socials.linkedin) : '', href: socials.linkedin, icon: 'bi-linkedin' },
+  { label: 'X (Twitter)', value: socials.twitter ? `@${socials.twitter.split('/').pop()}` : '', href: socials.twitter, icon: 'bi-twitter-x' },
+  { label: 'LeetCode', value: socials.leetcode ? formatHandle(socials.leetcode) : '', href: socials.leetcode, icon: 'bi-code-slash' },
 ].filter((item) => item.value && item.href)
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [status, setStatus] = useState('')
+
   if (!profile.contactMessage && contactLinks.length === 0) return null
 
-  const columnClass = contactLinks.length === 1 ? 'col-12' : contactLinks.length === 2 ? 'col-lg-6 col-md-6' : contactLinks.length === 4 ? 'col-lg-3 col-md-6' : 'col-lg-4 col-md-6'
+  const handleCopyEmail = async () => {
+    if (!socials.email) return
+    try {
+      await navigator.clipboard.writeText(socials.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2200)
+    } catch {
+      window.location.href = `mailto:${socials.email}`
+    }
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    if (!socials.email) return
+    const subject = encodeURIComponent(form.subject || `Portfolio enquiry from ${form.name || 'Visitor'}`)
+    const body = encodeURIComponent(
+      `Hi ${profile.name || 'there'},\n\n${form.message}\n\n— ${form.name}${form.email ? ` (${form.email})` : ''}`
+    )
+    window.location.href = `mailto:${socials.email}?subject=${subject}&body=${body}`
+    setStatus('Opening your email client with the message pre-filled.')
+    setForm({ name: '', email: '', subject: '', message: '' })
+  }
 
   return (
     <section id="contact" className="contact section">
@@ -20,23 +49,117 @@ export default function Contact() {
       </div>
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
-        {contactLinks.length > 0 && (
-          <div className="info-wrap">
-            <div className="row gy-4">
-              {contactLinks.map((item) => (
-                <div className={columnClass} key={item.label}>
-                  <a className="info-item d-flex align-items-center" href={item.href} target={item.label === 'Email' ? undefined : '_blank'} rel={item.label === 'Email' ? undefined : 'noreferrer'}>
-                    <i className={`bi ${item.icon}`} aria-hidden="true" />
-                    <div>
-                      <h3>{item.label}</h3>
-                      <p>{item.value}</p>
-                    </div>
-                  </a>
+        <div className="row gy-4 align-items-stretch">
+          {contactLinks.length > 0 && (
+            <div className={socials.email ? 'col-lg-5' : 'col-12'}>
+              <div className="info-wrap h-100 d-flex flex-column justify-content-between">
+                <div className="d-flex flex-column gap-4">
+                  {contactLinks.map((item) => (
+                    <a
+                      className="info-item d-flex align-items-center"
+                      href={item.href}
+                      key={item.label}
+                      target={item.label === 'Email' ? undefined : '_blank'}
+                      rel={item.label === 'Email' ? undefined : 'noreferrer'}
+                    >
+                      <i className={`bi ${item.icon}`} aria-hidden="true" />
+                      <div className="min-w-0">
+                        <h3>{item.label}</h3>
+                        <p>{item.value}</p>
+                      </div>
+                    </a>
+                  ))}
                 </div>
-              ))}
+
+                {socials.email && (
+                  <div className="mt-4 pt-3 border-top d-flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      className="btn btn-outline-primary btn-sm rounded-pill px-3"
+                      onClick={handleCopyEmail}
+                    >
+                      <i className={`bi ${copied ? 'bi-check2' : 'bi-clipboard'} me-1`} aria-hidden="true" />
+                      {copied ? 'Email copied!' : 'Copy email'}
+                    </button>
+                    <a
+                      href={`mailto:${socials.email}`}
+                      className="btn btn-primary btn-sm rounded-pill px-3"
+                    >
+                      <i className="bi bi-send me-1" aria-hidden="true" />
+                      Open mail app
+                    </a>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+
+          {socials.email && (
+            <div className={contactLinks.length > 0 ? 'col-lg-7' : 'col-12'}>
+              <form className="php-email-form h-100 d-flex flex-column justify-content-between" onSubmit={handleSubmit}>
+                <div className="row gy-3">
+                  <div className="col-md-6">
+                    <label htmlFor="contact-name" className="form-label visually-hidden">Your Name</label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      name="name"
+                      className="form-control"
+                      placeholder="Your Name"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="col-md-6">
+                    <label htmlFor="contact-email" className="form-label visually-hidden">Your Email</label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      className="form-control"
+                      placeholder="Your Email"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="col-12">
+                    <label htmlFor="contact-subject" className="form-label visually-hidden">Subject</label>
+                    <input
+                      id="contact-subject"
+                      type="text"
+                      name="subject"
+                      className="form-control"
+                      placeholder="Subject (e.g. Backend Role / Collaboration)"
+                      value={form.subject}
+                      onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="col-12">
+                    <label htmlFor="contact-message" className="form-label visually-hidden">Message</label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows="5"
+                      className="form-control"
+                      placeholder="Write your message..."
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-4 text-center">
+                  {status && <p className="small text-success mb-2">{status}</p>}
+                  <button type="submit">Send Message</button>
+                </div>
+              </form>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

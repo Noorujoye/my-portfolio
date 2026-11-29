@@ -165,9 +165,10 @@ export const projects = [
   },
   {
     title: "Smart HR Consultancy Website",
-    role: "Freelance Developer · End-to-end website development",
+    role: "Client Work · Freelance Full-Stack Delivery",
     description:
-      "Developed the full public-facing website for Smart HR Consultancy FZE LLC, including its company overview, HR consultancy services, and enquiry experience.",
+      "Designed, built, and delivered the production website for Smart HR Consultancy FZE LLC — covering company overview, HR consultancy services, and client enquiry flows.",
+    tech: ["Client Work", "React", "Responsive UI", "Production"],
     github: null,
     live: "https://smartthrc.com",
     highlight: true,
